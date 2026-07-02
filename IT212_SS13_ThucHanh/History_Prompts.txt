@@ -1,0 +1,156 @@
+Prompt 1
+
+Role: Bạn là Senior Business Analyst và System Analyst.
+
+Nhiệm vụ: Khởi tạo tài liệu SRS tên "System_Design_SRS.docx" cho hệ thống Delivery Tracking theo chuẩn IEEE 830.
+
+Yêu cầu:
+
+* Tạo cấu trúc đầy đủ của tài liệu bằng các Heading.
+* Hoàn thành các mục: Introduction, Project Overview, Business Goals, Scope, Assumptions và Constraints.
+* Chừa sẵn các Heading cho những phần sẽ được bổ sung ở các bước tiếp theo.
+* Không tạo ERD, Use Case hay Database ở bước này.
+
+Kết quả mong muốn:
+Tài liệu SRS phiên bản đầu tiên.
+
+Prompt 2
+
+Tiếp tục chỉnh sửa "System_Design_SRS.docx".
+
+Chỉ cập nhật các mục:
+
+* Stakeholders
+* Actors
+* Core Modules
+
+Không thay đổi các nội dung đã có.
+
+Sau khi cập nhật, kiểm tra hệ thống đã có tối thiểu 3 Actor và 3 Module hay chưa.
+
+Prompt 3
+
+Tiếp tục chỉnh sửa "System_Design_SRS.docx".
+
+Bổ sung mục User Stories.
+
+Yêu cầu:
+
+* Mỗi Actor có ít nhất 3 User Story.
+* Theo mẫu As a... I want... So that...
+
+Không sửa các phần khác.
+
+Sau khi hoàn thành, tự kiểm tra xem còn thiếu nghiệp vụ nào không.
+
+Prompt 4
+
+Tiếp tục chỉnh sửa "System_Design_SRS.docx".
+
+Sinh các mục:
+
+* Functional Requirements
+* Non-Functional Requirements
+
+Yêu cầu:
+
+* Đánh số FR-001 trở đi.
+* Bổ sung Security, Performance, Availability, Scalability và Backup.
+
+Không chỉnh sửa các phần trước.
+
+Prompt 5
+
+Tiếp tục chỉnh sửa "System_Design_SRS.docx".
+
+Bổ sung phần Database Design.
+
+Thiết kế các bảng, Primary Key, Foreign Key và các trường dữ liệu.
+
+Sau khi hoàn thành, tự kiểm tra xem mọi Functional Requirement đều được hỗ trợ bởi Database.
+
+Prompt 6
+
+Tiếp tục chỉnh sửa "System_Design_SRS.docx".
+
+Thêm mục ERD.
+
+Sinh sơ đồ Mermaid ERD.
+
+Sau đó tự kiểm tra các quan hệ 1-1, 1-N và N-N, đồng thời xác nhận không còn bảng dư hoặc thiếu.
+
+Prompt 7
+
+Tiếp tục chỉnh sửa "System_Design_SRS.docx".
+
+Thêm mục Use Case Diagram.
+
+Sinh sơ đồ Mermaid.
+
+Kiểm tra xem mọi Actor đều có Use Case phù hợp và mọi Functional Requirement đều được phản ánh.
+
+Prompt 8
+
+Tiếp tục chỉnh sửa "System_Design_SRS.docx".
+
+Bổ sung:
+
+* Activity Diagram
+* Sequence Diagram
+
+Đảm bảo luồng xử lý thống nhất với Use Case và Functional Requirements.
+
+Prompt 9
+
+Tiếp tục chỉnh sửa "System_Design_SRS.docx".
+
+Thêm mục Software Architecture.
+
+Đề xuất kiến trúc 3-Layer hoặc MVC.
+
+Giải thích ngắn gọn lý do lựa chọn và kiểm tra tính phù hợp với hệ thống Delivery Tracking.
+
+Prompt 10
+
+Tiếp tục chỉnh sửa "System_Design_SRS.docx".
+
+Rà soát toàn bộ tài liệu.
+
+Thực hiện:
+
+* Kiểm tra tính nhất quán giữa Scope, User Stories, Functional Requirements, ERD, Use Case và Architecture.
+* Loại bỏ các câu mang tính hội thoại của AI.
+* Chuẩn hóa tiêu đề, đánh số mục và định dạng theo IEEE 830.
+
+Chỉ xuất phiên bản cuối cùng của tài liệu SRS.
+
+Prompt 11
+
+Role: Bạn là Technical Writer và Documentation Specialist.
+
+Context: Tài liệu SRS đã hoàn thành về mặt nội dung. Nhiệm vụ của bạn là chỉnh sửa và chuẩn hóa toàn bộ tài liệu để sẵn sàng bàn giao cho khách hàng.
+
+Constraints:
+
+* Không thay đổi yêu cầu nghiệp vụ hoặc nội dung kỹ thuật.
+* Chỉ chỉnh sửa cấu trúc, định dạng và cách trình bày.
+* Tuân thủ cấu trúc SRS theo IEEE 830.
+* Loại bỏ mọi câu mang tính hội thoại của AI (ví dụ: "Here is...", "I hope this helps...", "To be completed in subsequent iterations...",...).
+
+Output:
+
+* Chuẩn hóa hệ thống Heading (Heading 1, Heading 2, Heading 3).
+* Đánh số mục và tiểu mục liên tục, không trùng lặp.
+* Chuẩn hóa bảng biểu, danh sách và khoảng cách giữa các phần.
+* Kiểm tra chính tả, ngữ pháp và tính nhất quán của thuật ngữ.
+* Đảm bảo tất cả sơ đồ Mermaid đều có tiêu đề và phần mô tả ngắn.
+* Xuất phiên bản SRS cuối cùng với định dạng chuyên nghiệp, sẵn sàng chuyển sang PDF.
+
+Self-check:
+Trước khi hoàn thành, hãy tự kiểm tra:
+
+1. Không còn placeholder hoặc nội dung nháp.
+2. Không còn lỗi đánh số tiêu đề.
+3. Thuật ngữ được sử dụng nhất quán trong toàn bộ tài liệu.
+4. Mọi Functional Requirement đều có User Story tương ứng.
+5. Mọi sơ đồ đều phù hợp với nội dung tài liệu.

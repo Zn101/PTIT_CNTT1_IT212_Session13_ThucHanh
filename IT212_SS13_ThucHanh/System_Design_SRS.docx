@@ -1,0 +1,264 @@
+# System Design SRS – Delivery Tracking
+
+---
+
+## 1. Introduction
+
+### 1.1 Purpose
+The purpose of this Software Requirements Specification (SRS) document is to define the functional and non‑functional requirements for the **Delivery Tracking** system in accordance with IEEE 830 standards.
+
+### 1.2 Document Conventions
+- **Bold** text indicates headings.
+- *Italic* text indicates notes or placeholders for future detail.
+- `code` denotes technical terms or identifiers.
+
+### 1.3 Intended Audience
+*Stakeholders, developers, testers, project managers, and maintenance personnel.*
+
+---
+
+## 2. Project Overview
+
+*Provide a high‑level description of the Delivery Tracking system, its purpose, major actors, and the business context in which it operates.*
+
+---
+
+## 3. Business Goals
+
+*List the primary business objectives that the system must achieve.*
+
+---
+
+## 4. Scope
+
+*Define the boundaries of the system – what is included and what is explicitly out of scope.*
+
+---
+
+## 5. Assumptions and Constraints
+
+### 5.1 Assumptions
+*Assumptions regarding operating environment, user behavior, external interfaces, etc.*
+
+### 5.2 Constraints
+*Technical, regulatory, performance, and resource constraints that apply to the system.*
+
+---
+
+## 6. Future Sections (Placeholders)
+
+### 6.2 Stakeholders
+* List of key stakeholders:
+- Customer (receives deliveries)
+- Delivery Service Provider
+- Logistics Manager
+- System Administrator
+
+### 6.3 Actors
+* Identify actors (minimum 3):
+- **Customer** – initiates tracking requests via mobile/web app.
+- **Delivery Driver** – updates delivery status in real time.
+- **Logistics Coordinator** – monitors fleet, assigns routes.
+- **System Administrator** – maintains system, handles incidents.
+
+### 6.4 Core Modules
+* Core system modules (minimum 3):
+- **Tracking Module** – handles real‑time location updates and status.
+- **Notification Module** – sends alerts to customers and staff.
+- **Reporting Module** – generates delivery performance reports.
+- **User Management Module** – manages user accounts and permissions.
+
+### 6.5 User Stories
+
+*Each actor now has at least three user stories following the format “As a … I want … so that …”.*
+
+**Customer**
+- As a **Customer**, I want to view real‑time delivery status so that I can know when my package will arrive.
+- As a **Customer**, I want to receive push notifications about status changes so that I stay informed without opening the app.
+- As a **Customer**, I want to provide feedback on the delivery experience so that the service can improve.
+
+**Delivery Driver**
+- As a **Delivery Driver**, I want to update the delivery status via mobile app so that the system reflects my current location.
+- As a **Delivery Driver**, I want to see assigned routes and stops so that I can plan my day efficiently.
+- As a **Delivery Driver**, I want to capture proof of delivery (signature/photo) so that the receipt is recorded for the customer.
+
+**Logistics Coordinator**
+- As a **Logistics Coordinator**, I want to monitor fleet locations in real‑time so that I can manage resources effectively.
+- As a **Logistics Coordinator**, I want to generate performance reports so that I can assess delivery efficiency.
+- As a **Logistics Coordinator**, I want to reassign deliveries to drivers in case of issues so that service continuity is maintained.
+
+**System Administrator**
+- As a **System Administrator**, I want to manage user accounts and permissions so that only authorized users can access the system.
+- As a **System Administrator**, I want to view system health metrics so that I can detect and resolve issues promptly.
+- As a **System Administrator**, I want to configure notification templates so that communications are consistent.
+
+### 6.6 Functional Requirements
+
+*FR-001:* The system shall allow **Customers** to view real‑time delivery status.
+*FR-002:* The system shall send push **Notifications** to Customers on status changes.
+*FR-003:* Delivery Drivers shall be able to update delivery status and capture proof of delivery.
+*FR-004:* Logistics Coordinators shall monitor fleet locations and reassign deliveries as needed.
+*FR-005:* System Administrators shall manage user accounts, permissions, and system configuration.
+
+### 6.7 Non-Functional Requirements
+
+- **Security:** The system shall enforce authentication and role‑based access control, encrypt data in transit and at rest.
+- **Performance:** The system shall respond to user actions within 2 seconds under normal load and handle up to 10,000 concurrent users.
+- **Availability:** The system shall achieve 99.9% uptime, with automatic failover for critical services.
+- **Scalability:** The architecture shall support horizontal scaling of the tracking and notification services.
+- **Backup:** Daily backups of the database shall be performed with a retention period of 30 days, and restore tests shall be conducted monthly.
+
+### 6.8 Database Design
+
+**Overview**  
+The system stores core entities in a relational database. The main tables, their primary keys (PK), foreign keys (FK), and key fields are listed below.
+
+| Table | Primary Key | Foreign Keys | Key Fields |
+|-------|-------------|--------------|------------|
+| **Users** | `UserID` (INT, auto‑increment) | – | `Name`, `Email`, `Role`, `PasswordHash`, `CreatedAt` |
+| **Deliveries** | `DeliveryID` (INT, auto‑increment) | `CustomerID` → Users(`UserID`), `DriverID` → Users(`UserID`) | `Status`, `EstimatedArrival`, `CreatedAt`, `UpdatedAt` |
+| **Locations** | `LocationID` (INT, auto‑increment) | `DeliveryID` → Deliveries(`DeliveryID`) | `Latitude`, `Longitude`, `Timestamp` |
+| **Notifications** | `NotificationID` (INT, auto‑increment) | `UserID` → Users(`UserID`), `DeliveryID` → Deliveries(`DeliveryID`) | `Type`, `SentAt`, `Content` |
+| **Feedback** | `FeedbackID` (INT, auto‑increment) | `CustomerID` → Users(`UserID`), `DeliveryID` → Deliveries(`DeliveryID`) | `Rating`, `Comments`, `CreatedAt` |
+
+**Relationships**  
+- A **Customer** (Users.Role = 'Customer') can have many **Deliveries**.  
+- A **Delivery Driver** (Users.Role = 'Driver') is assigned to many **Deliveries**.  
+- Each **Delivery** can have multiple **Location** records to track its movement.  
+- **Notifications** are generated for Users related to a Delivery.  
+- **Feedback** links a Customer to a specific Delivery.
+
+### 6.9 ER Diagram
+
+```mermaid
+erDiagram
+    USERS ||--o{ DELIVERIES : "creates/assigned"
+    USERS ||--o{ NOTIFICATIONS : "receives"
+    USERS ||--o{ FEEDBACK : "gives"
+    DELIVERIES ||--|{ LOCATIONS : "has"
+    DELIVERIES ||--o{ NOTIFICATIONS : "triggers"
+    DELIVERIES ||--o{ FEEDBACK : "receives"
+```
+
+The diagram shows:
+- **1‑N relationships**: Users → Deliveries, Users → Notifications, Users → Feedback, Deliveries → Locations, Deliveries → Notifications, Deliveries → Feedback.
+- **No N‑N relationships** are present; all associations are handled via foreign keys in the tables defined above.
+- All tables (Users, Deliveries, Locations, Notifications, Feedback) are required to support the functional requirements; there are no redundant tables.
+
+### 6.10 Use Case Diagram
+
+```mermaid
+usecaseDiagram
+    actor Customer
+    actor "Delivery Driver" as Driver
+    actor "Logistics Coordinator" as Coordinator
+    actor "System Administrator" as Admin
+
+    Customer --> (View Delivery Status)
+    Customer --> (Receive Notifications)
+    Customer --> (Provide Feedback)
+
+    Driver --> (Update Delivery Status)
+    Driver --> (Capture Proof of Delivery)
+    Driver --> (View Assigned Routes)
+
+    Coordinator --> (Monitor Fleet)
+    Coordinator --> (Generate Reports)
+    Coordinator --> (Reassign Deliveries)
+
+    Admin --> (Manage Users)
+    Admin --> (Configure Notifications)
+    Admin --> (View System Health)
+```
+
+The diagram captures all actors and aligns with functional requirements FR‑001 – FR‑005.
+
+### 6.11 Activity Diagram
+
+```mermaid
+flowchart TD
+    A[Customer opens app] --> B[Request delivery status]
+    B --> C[System authenticates request]
+    C --> D[Tracking Service queries Deliveries]
+    D --> E[Database returns current status]
+    E --> F[System returns status to Customer]
+    F --> G[If status changed, Notification Service sends update]
+    G --> H[Customer receives notification (optional)]
+```
+
+### 6.12 Sequence Diagram
+
+```mermaid
+sequenceDiagram
+    participant Cust as Customer
+    participant App as Mobile App
+    participant TS as Tracking Service
+    participant DB as Database
+    participant NS as Notification Service
+
+    Cust->>App: Request delivery status
+    App->>TS: Get status for DeliveryID
+    TS->>DB: SELECT status FROM Deliveries WHERE DeliveryID=...
+    DB-->>TS: Return status
+    TS-->>App: Status data
+    App-->>Cust: Show status
+    alt Status changed
+        TS->>NS: Trigger notification
+        NS-->>Cust: Push notification
+    end
+```
+
+### 6.13 Software Architecture
+
+The Delivery Tracking system adopts a **3‑Layer (Presentation‑Business‑Data) architecture**, aligned with the MVC pattern.
+
+**Layers**
+- **Presentation Layer** (Web/Mobile UI) – handles user interaction, renders views, forwards requests.
+- **Business Layer** – implements Tracking, Notification, Reporting, and User Management services; contains core use‑case logic.
+- **Data Layer** – encapsulates the relational database (Users, Deliveries, Locations, Notifications, Feedback).
+
+**Why this choice**
+- **Scalability**: each layer can be scaled independently (e.g., add API servers in Presentation while DB stays same).
+- **Maintainability**: business rules isolated from UI and persistence, simplifying updates and testing.
+- **Alignment with functional requirements**: all FRs map naturally to services in the Business layer; data access confined to Data layer.
+
+**Fit for Delivery Tracking**
+- Real‑time status updates and notifications are handled in the Business layer, allowing asynchronous processing and easy integration with message queues.
+- Clear separation supports performance, availability, and security NFRs (each layer enforces its own safeguards).
+
+```mermaid
+componentDiagram
+    direction TB
+    UI[Presentation Layer] --> BSL[Business Layer]
+    BSL --> DB[Data Layer]
+    DB --> Users[Users Table]
+    DB --> Deliveries[Deliveries Table]
+    DB --> Locations[Locations Table]
+    DB --> Notifications[Notifications Table]
+    DB --> Feedback[Feedback Table]
+```
+
+### 6.1 Overall Description
+*To be completed in subsequent iterations.*
+*To be completed in subsequent iterations.*
+*To be completed in subsequent iterations.*
+*To be completed in subsequent iterations.*
+*To be completed in subsequent iterations.*
+*To be completed in subsequent iterations.*
+*To be completed in subsequent iterations.*
+
+### 6.2 System Features
+*To be completed in subsequent iterations.*
+
+### 6.3 External Interface Requirements
+*To be completed in subsequent iterations.*
+
+### 6.4 Non‑Functional Requirements
+*To be completed in subsequent iterations.*
+
+### 6.5 Appendices
+*Glossary, abbreviations, and reference documents – to be added later.*
+
+---
+
+*Version 1.0 – Initial draft*
